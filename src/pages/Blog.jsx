@@ -1,70 +1,21 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Clock, ArrowRight } from 'lucide-react';
+import { blogPosts } from '../data/blogPosts';
 
 const Blog = () => {
-  const featuredPost = {
-    id: "the-future-of-ai-in-education",
-    title: "The Future of AI in Education: Beyond the Hype",
-    excerpt: "How artificial intelligence is reshaping personalized learning pathways, grading automation, and student engagement in modern classrooms.",
-    image: "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=1200&q=80",
-    category: "EdTech Trends",
-    readTime: "8 min read",
-    author: "Dr. Sarah Jenkins",
-    date: "May 10, 2026"
-  };
+  const [selectedTag, setSelectedTag] = useState('All');
 
-  const posts = [
-    {
-      id: "mastering-react-server-components",
-      title: "Mastering React Server Components in 2026",
-      excerpt: "A deep dive into how RSCs change the paradigm of building scalable web applications with Next.js and Vite.",
-      image: "https://images.unsplash.com/photo-1633356122544-f134324a6cee?auto=format&fit=crop&w=600&q=80",
-      category: "Engineering",
-      readTime: "12 min read"
-    },
-    {
-      id: "design-systems-that-scale",
-      title: "Building Design Systems That Actually Scale",
-      excerpt: "Lessons learned from creating UI libraries that serve multiple platforms without becoming a maintenance nightmare.",
-      image: "https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=600&q=80",
-      category: "Design",
-      readTime: "6 min read"
-    },
-    {
-      id: "mongodb-aggregation-pipeline",
-      title: "Unlocking the Power of MongoDB Aggregations",
-      excerpt: "Stop doing complex data transformations in your application logic. Let the database do the heavy lifting.",
-      image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80",
-      category: "Database",
-      readTime: "10 min read"
-    },
-    {
-      id: "psychology-of-learning",
-      title: "The Psychology of Effective Learning",
-      excerpt: "Why spaced repetition and active recall are the only techniques you need to master complex subjects quickly.",
-      image: "https://images.unsplash.com/photo-1456406644174-8ddd4cd52a06?auto=format&fit=crop&w=600&q=80",
-      category: "Study Skills",
-      readTime: "5 min read"
-    },
-    {
-      id: "deploying-node-kubernetes",
-      title: "Zero-Downtime Deployments with Kubernetes",
-      excerpt: "A step-by-step guide to configuring rolling updates and health checks for your Node.js microservices.",
-      image: "https://images.unsplash.com/photo-1667372393119-3d4c48d07fc9?auto=format&fit=crop&w=600&q=80",
-      category: "DevOps",
-      readTime: "15 min read"
-    },
-    {
-      id: "freelance-developer-guide",
-      title: "The 2026 Guide to Freelance Development",
-      excerpt: "How to find high-paying clients, price your services, and avoid the feast-or-famine cycle.",
-      image: "https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?auto=format&fit=crop&w=600&q=80",
-      category: "Career",
-      readTime: "9 min read"
-    }
-  ];
+  const featuredPost = blogPosts[0];
+  const recentPosts = blogPosts.slice(1);
+
+  // Filter posts based on selected category tag
+  const filteredPosts = selectedTag === 'All' 
+    ? recentPosts 
+    : recentPosts.filter(post => post.category === selectedTag);
+
+  const categories = ['All', 'Islamic Law', 'Quran & Hadith', 'Character', 'History', 'Study Skills'];
 
   return (
     <div style={{ background: '#f8fafc', minHeight: '100vh', paddingBottom: '5rem' }}>
@@ -75,62 +26,80 @@ const Blog = () => {
             EduSphere <span style={{ color: 'var(--secondary)' }}>Insights</span>
           </h1>
           <p style={{ fontSize: '1.25rem', color: '#64748b', lineHeight: 1.6 }}>
-            Discover the latest trends in technology, design, and education. Written by industry experts and passionate educators.
+            Explore profound knowledge, scholarly insights, and character development. Written by respected educators and scholars.
           </p>
         </div>
       </div>
 
       <div className="container" style={{ marginTop: '4rem' }}>
         {/* Featured Post */}
-        <Link to={`/blog/${featuredPost.id}`} style={{ textDecoration: 'none', color: 'inherit' }}>
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} 
-            style={{ 
-              background: 'white', 
-              borderRadius: '24px', 
-              overflow: 'hidden', 
-              display: 'grid', 
-              gridTemplateColumns: '1.2fr 1fr', 
-              gap: '0', 
-              border: '1px solid #e2e8f0',
-              marginBottom: '4rem',
-              boxShadow: '0 10px 30px -10px rgba(0,0,0,0.05)',
-              transition: 'transform 0.3s ease',
-            }}
-            onMouseOver={(e) => e.currentTarget.style.transform = 'translateY(-5px)'}
-            onMouseOut={(e) => e.currentTarget.style.transform = 'translateY(0)'}
-          >
-            <div style={{ height: '100%', minHeight: '400px', background: `url(${featuredPost.image}) center/cover` }}></div>
-            <div style={{ padding: '4rem', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-              <div style={{ display: 'flex', gap: '1rem', alignItems: 'center', marginBottom: '1.5rem' }}>
-                <span style={{ background: 'var(--primary)', color: 'white', padding: '0.3rem 0.8rem', borderRadius: '20px', fontSize: '0.8rem', fontWeight: '700', textTransform: 'uppercase' }}>{featuredPost.category}</span>
-                <span style={{ color: '#64748b', fontSize: '0.9rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}><Clock size={16}/> {featuredPost.readTime}</span>
-              </div>
-              <h2 style={{ fontSize: '2.5rem', fontWeight: '900', color: 'var(--primary)', marginBottom: '1.5rem', lineHeight: 1.2 }}>{featuredPost.title}</h2>
-              <p style={{ fontSize: '1.1rem', color: '#475569', lineHeight: 1.6, marginBottom: '2rem' }}>{featuredPost.excerpt}</p>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginTop: 'auto' }}>
-                <div style={{ width: '40px', height: '40px', borderRadius: '50%', background: 'var(--secondary)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white', fontWeight: '700' }}>SJ</div>
-                <div>
-                  <div style={{ fontWeight: '700', color: 'var(--primary)' }}>{featuredPost.author}</div>
-                  <div style={{ fontSize: '0.85rem', color: '#94a3b8' }}>{featuredPost.date}</div>
+        {featuredPost && (
+          <Link to={`/blog/${featuredPost.id}`} style={{ textDecoration: 'none', color: 'inherit' }}>
+            <motion.div 
+              initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} 
+              style={{ 
+                background: 'white', 
+                borderRadius: '24px', 
+                overflow: 'hidden', 
+                display: 'grid', 
+                gridTemplateColumns: '1.2fr 1fr', 
+                gap: '0', 
+                border: '1px solid #e2e8f0',
+                marginBottom: '4rem',
+                boxShadow: '0 10px 30px -10px rgba(0,0,0,0.05)',
+                transition: 'transform 0.3s ease',
+              }}
+              onMouseOver={(e) => e.currentTarget.style.transform = 'translateY(-5px)'}
+              onMouseOut={(e) => e.currentTarget.style.transform = 'translateY(0)'}
+            >
+              <div style={{ height: '100%', minHeight: '400px', background: `url(${featuredPost.image}) center/cover` }}></div>
+              <div style={{ padding: '4rem', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+                <div style={{ display: 'flex', gap: '1rem', alignItems: 'center', marginBottom: '1.5rem' }}>
+                  <span style={{ background: 'var(--primary)', color: 'white', padding: '0.3rem 0.8rem', borderRadius: '20px', fontSize: '0.8rem', fontWeight: '700', textTransform: 'uppercase' }}>{featuredPost.category}</span>
+                  <span style={{ color: '#64748b', fontSize: '0.9rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}><Clock size={16}/> {featuredPost.readTime}</span>
+                </div>
+                <h2 style={{ fontSize: '2.5rem', fontWeight: '900', color: 'var(--primary)', marginBottom: '1.5rem', lineHeight: 1.2 }}>{featuredPost.title}</h2>
+                <p style={{ fontSize: '1.1rem', color: '#475569', lineHeight: 1.6, marginBottom: '2rem' }}>{featuredPost.excerpt}</p>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginTop: 'auto' }}>
+                  <div style={{ width: '40px', height: '40px', borderRadius: '50%', background: 'var(--secondary)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white', fontWeight: '700' }}>{featuredPost.author.avatar}</div>
+                  <div>
+                    <div style={{ fontWeight: '700', color: 'var(--primary)' }}>{featuredPost.author.name}</div>
+                    <div style={{ fontSize: '0.85rem', color: '#94a3b8' }}>{featuredPost.date}</div>
+                  </div>
                 </div>
               </div>
-            </div>
-          </motion.div>
-        </Link>
+            </motion.div>
+          </Link>
+        )}
 
         {/* Recent Posts Grid */}
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem', flexWrap: 'wrap', gap: '1rem' }}>
           <h3 style={{ fontSize: '2rem', fontWeight: '800', color: 'var(--primary)' }}>Recent Articles</h3>
-          <div style={{ display: 'flex', gap: '1rem' }}>
-             {['All', 'Engineering', 'Design', 'Career'].map(tag => (
-                <button key={tag} style={{ background: tag === 'All' ? 'var(--primary)' : 'white', color: tag === 'All' ? 'white' : '#64748b', border: tag === 'All' ? 'none' : '1px solid #cbd5e1', padding: '0.5rem 1rem', borderRadius: '20px', fontWeight: '600', cursor: 'pointer' }}>{tag}</button>
+          <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+             {categories.map(tag => (
+                <button 
+                  key={tag} 
+                  onClick={() => setSelectedTag(tag)}
+                  style={{ 
+                    background: selectedTag === tag ? 'var(--primary)' : 'white', 
+                    color: selectedTag === tag ? 'white' : '#64748b', 
+                    border: selectedTag === tag ? 'none' : '1px solid #cbd5e1', 
+                    padding: '0.5rem 1rem', 
+                    borderRadius: '20px', 
+                    fontWeight: '600', 
+                    cursor: 'pointer',
+                    fontSize: '0.9rem',
+                    transition: 'all 0.2s ease'
+                  }}
+                >
+                  {tag}
+                </button>
              ))}
           </div>
         </div>
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(350px, 1fr))', gap: '2.5rem' }}>
-          {posts.map((post, i) => (
+          {filteredPosts.map((post, i) => (
             <Link key={post.id} to={`/blog/${post.id}`} style={{ textDecoration: 'none', color: 'inherit' }}>
               <motion.div 
                 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.1 }}

@@ -1,10 +1,11 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
 import { Rocket, User, ShieldCheck } from 'lucide-react';
 import { useAuth } from '../AuthContext';
 
 const Navbar = () => {
-  const { user, isAdmin } = useAuth();
+  const { user, isAdmin, loading, checking } = useAuth();
+  const isIdentifying = loading || checking;
 
   return (
     <nav style={{
@@ -34,17 +35,22 @@ const Navbar = () => {
         </Link>
         
         <div style={{ display: 'flex', gap: '2rem', alignItems: 'center' }}>
-          <Link to="/catalog" style={{ color: 'var(--on-surface)', textDecoration: 'none', fontWeight: '500' }}>Browse</Link>
-          <Link to="/blog" style={{ color: 'var(--on-surface)', textDecoration: 'none', fontWeight: '500' }}>Blog</Link>
-          <Link to="/dashboard" style={{ color: 'var(--on-surface)', textDecoration: 'none', fontWeight: '500' }}>My Courses</Link>
+          <NavLink to="/catalog" className="nav-link">Browse</NavLink>
+          <NavLink to="/blog" className="nav-link">Blog</NavLink>
+          <NavLink to="/dashboard" className="nav-link">My Courses</NavLink>
           
           {isAdmin && (
-            <Link to="/admin" style={{ color: 'var(--primary)', textDecoration: 'none', fontWeight: '700', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-              <ShieldCheck size={18} /> Admin
-            </Link>
+            <NavLink to="/admin" className="nav-link admin-nav-link">
+              <ShieldCheck size={18} /> Instructor
+            </NavLink>
           )}
           
-          {user ? (
+          {isIdentifying && !user ? (
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', background: 'var(--background)', padding: '0.5rem 1.25rem', borderRadius: 'var(--radius-full)' }}>
+              <div className="spinner" style={{ width: '16px', height: '16px', borderWidth: '2px' }}></div>
+              <span style={{ fontSize: '0.85rem', fontWeight: '600', color: '#64748b' }}>Identifying...</span>
+            </div>
+          ) : user ? (
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', background: 'var(--background)', padding: '0.5rem 1rem', borderRadius: 'var(--radius-full)' }}>
               {user.photoURL ? (
                 <img src={user.photoURL} alt={user.displayName} style={{ width: '24px', height: '24px', borderRadius: '50%' }} />

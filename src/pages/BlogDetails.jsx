@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Clock, ArrowLeft, Share2, Mail, MessageCircle, Link as LinkIcon } from 'lucide-react';
+import { blogPosts } from '../data/blogPosts';
 
 const BlogDetails = () => {
   const { id } = useParams();
@@ -11,40 +12,18 @@ const BlogDetails = () => {
     window.scrollTo(0, 0);
   }, [id]);
 
-  // Mock post detail
-  const post = {
-    title: "Mastering React Server Components in 2026",
-    category: "Engineering",
-    readTime: "12 min read",
-    author: {
-      name: "Alex Rivera",
-      role: "Senior Frontend Architect",
-      avatar: "AR"
-    },
-    date: "May 8, 2026",
-    image: "https://images.unsplash.com/photo-1633356122544-f134324a6cee?auto=format&fit=crop&w=1600&q=80",
-    content: `
-      <p>React Server Components (RSC) have fundamentally shifted how we think about building React applications. By moving the rendering logic to the server and only sending the serialized UI to the client, we can drastically reduce bundle sizes and improve performance.</p>
-      
-      <h2>The Shift from Client to Server</h2>
-      <p>For years, the industry pushed towards thick clients. We downloaded massive JavaScript bundles to render everything in the browser. While this gave us highly interactive applications, it came at a significant cost to Time to Interactive (TTI) and First Contentful Paint (FCP).</p>
-      <p>Server Components allow us to say: "Hey, this part of the UI doesn't need to be interactive. Let's render it on the server and just send the HTML."</p>
+  // Find post by ID from shared data
+  const post = blogPosts.find(p => p.id === id);
 
-      <blockquote>"RSCs are not a replacement for SSR. They are a complement. SSR sends HTML for the initial load. RSCs send a serialized format that allows React to seamlessly merge server and client trees."</blockquote>
-
-      <h2>When to use Server vs Client Components</h2>
-      <p>A good mental model is to default everything to Server Components. Only use Client Components (via the <code>"use client"</code> directive) when you specifically need:</p>
-      <ul>
-        <li>State and lifecycle effects (<code>useState</code>, <code>useEffect</code>, etc.)</li>
-        <li>Browser APIs (<code>window</code>, <code>document</code>, etc.)</li>
-        <li>Custom event listeners (<code>onClick</code>, <code>onChange</code>, etc.)</li>
-      </ul>
-
-      <h2>The Performance Impact</h2>
-      <p>In our recent migration at EduSphere, moving our heavy marketing pages to use RSCs resulted in a 40% reduction in our initial JavaScript payload. This directly translated to a 1.2-second improvement in our LCP metrics.</p>
-      <p>The future of React is clearly server-first, and understanding this paradigm is crucial for any frontend engineer in 2026.</p>
-    `
-  };
+  if (!post) {
+    return (
+      <div className="container" style={{ textAlign: 'center', padding: '5rem 0', minHeight: '80vh', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
+        <h2 style={{ fontSize: '2.5rem', marginBottom: '1rem', color: 'var(--primary)' }}>Article Not Found</h2>
+        <p style={{ color: '#64748b', marginBottom: '2rem', fontSize: '1.1rem' }}>The article you are looking for does not exist or has been moved.</p>
+        <Link to="/blog" className="btn btn-primary" style={{ textDecoration: 'none' }}>Back to Blog</Link>
+      </div>
+    );
+  }
 
   return (
     <div style={{ background: 'white', minHeight: '100vh', paddingBottom: '5rem' }}>
@@ -109,7 +88,7 @@ const BlogDetails = () => {
 
                <h3 style={{ fontSize: '1.2rem', fontWeight: '800', color: 'var(--primary)', marginBottom: '1.5rem', borderBottom: '2px solid #e2e8f0', paddingBottom: '0.5rem' }}>Tags</h3>
                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
-                  {['React', 'Performance', 'JavaScript', 'Frontend'].map(tag => (
+                  {post.tags && post.tags.map(tag => (
                      <span key={tag} style={{ background: '#f1f5f9', color: '#475569', padding: '0.4rem 0.8rem', borderRadius: '20px', fontSize: '0.85rem', fontWeight: '600' }}>{tag}</span>
                   ))}
                </div>

@@ -7,59 +7,59 @@ import CourseCard from '../components/CourseCard';
 const trendingCourses = [
   {
     id: 'web-dev',
-    title: 'Web Development Masterclass',
-    instructor: 'Dr. Sarah Jenkins',
+    title: 'Principles of Islamic Jurisprudence (Usul al-Fiqh)',
+    instructor: 'Dr. Tariq Mahmood',
     rating: 4.9,
     reviews: 1240,
     duration: '24 Hours',
     students: '12k',
     price: '$199',
-    category: 'Engineering',
-    image: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&q=80&w=800'
+    category: 'Islamic Law',
+    image: 'https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&q=80&w=800'
   },
   {
     id: 'data-arch',
-    title: 'Advanced Data Architecture',
-    instructor: 'Marcus Thorne',
+    title: 'History of the Quran and Hadith Sciences',
+    instructor: 'Zayd Rahman',
     rating: 4.8,
     reviews: 850,
     duration: '18 Hours',
     students: '5k',
     price: '$249',
-    category: 'Data Science',
-    image: 'https://images.unsplash.com/photo-1551288049-bbdac8626ad1?auto=format&fit=crop&q=80&w=800'
+    category: 'Quran & Hadith',
+    image: 'https://images.unsplash.com/photo-1609599006353-e629aaabfeae?auto=format&fit=crop&q=80&w=800'
   },
   {
     id: 'ux-strategy',
-    title: 'UX Strategy for Leaders',
-    instructor: 'Elena Rodriguez',
+    title: 'Prophetic Biography (Seerah) and Character Development',
+    instructor: 'Sheikh Yasir Qadhi',
     rating: 4.9,
     reviews: 620,
     duration: '12 Hours',
     students: '3k',
     price: '$179',
-    category: 'Design',
-    image: 'https://images.unsplash.com/photo-1586717791821-3f44a563eb4c?auto=format&fit=crop&q=80&w=800'
+    category: 'Islamic Studies',
+    image: 'https://images.unsplash.com/photo-1519817650390-64a93db51149?auto=format&fit=crop&q=80&w=800'
   }
 ];
 
 const testimonials = [
   {
-    quote: "EduSphere isn't like other platforms. The courses are dense, authoritative, and immediately applicable to high-stakes projects.",
-    author: "Sarah Jenkins",
-    role: "CTO, Verity Systems",
+    quote: "EduSphere has provided an incredibly clear, authentic, and scholarly approach to learning Islamic sciences. The courses are dense, authoritative, and highly enriching.",
+    author: "Dr. Tariq Mahmood",
+    role: "Islamic Scholar & Researcher",
     image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=150"
   },
   {
-    quote: "The Data Architecture path was transformative. I went from generalist to specialist in six months thanks to the structured momentum of the curriculum.",
-    author: "Marcus Thorne",
-    role: "Senior Engineer, CloudX",
+    quote: "The Quran and Hadith path was truly transformative. I gained a deep scholarly appreciation of preservation history and classification methods within months.",
+    author: "Zayd Rahman",
+    role: "Graduate Student",
     image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=150"
   },
   {
-    quote: "The focus on minimalist, distraction-free learning allowed me to complete three certifications while working full-time. Exceptional experience.",
-    author: "Elena Rodriguez",
-    role: "UX Director, CreativeFlow",
+    quote: "The focus on distraction-free learning allowed me to study the Seerah and complete multiple certifications while managing my daily responsibilities.",
+    author: "Omar Farooq",
+    role: "Educator & Student",
     image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=150"
   }
 ];
@@ -125,10 +125,10 @@ const Home = () => {
                 "The most structured curriculum I've encountered in a decade of professional training."
               </p>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                <div style={{ width: '32px', height: '32px', borderRadius: '50%', background: 'var(--primary)', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.7rem', fontWeight: 'bold' }}>JD</div>
+                <div style={{ width: '32px', height: '32px', borderRadius: '50%', background: 'var(--primary)', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.7rem', fontWeight: 'bold' }}>YA</div>
                 <div>
-                  <p style={{ fontWeight: '700', fontSize: '0.8rem', color: 'var(--primary)' }}>JOHN DOE</p>
-                  <p style={{ fontSize: '0.7rem', color: 'var(--outline)' }}>SENIOR SOLUTIONS ARCHITECT</p>
+                  <p style={{ fontWeight: '700', fontSize: '0.8rem', color: 'var(--primary)' }}>YUSUF AL-HASAN</p>
+                  <p style={{ fontSize: '0.7rem', color: 'var(--outline)' }}>STUDENT OF KNOWLEDGE</p>
                 </div>
               </div>
             </div>
@@ -151,7 +151,7 @@ const Home = () => {
           
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(350px, 1fr))', gap: '2rem' }}>
             {trendingCourses.map((course) => (
-              <CourseCard key={course.id} course={course} />
+              <CourseCard key={course.id} course={course} showLearnMore={false} />
             ))}
           </div>
         </div>

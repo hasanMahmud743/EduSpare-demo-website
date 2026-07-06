@@ -10,11 +10,6 @@ const PORT = process.env.PORT || 5000;
 app.use(cors());
 app.use(express.json());
 
-// MongoDB Connection
-mongoose.connect(process.env.MONGODB_URI)
-  .then(() => console.log('✅ MongoDB Connected'))
-  .catch(err => console.error('❌ Connection Error:', err));
-
 // --- MODELS ---
 
 const courseSchema = new mongoose.Schema({
@@ -45,6 +40,132 @@ const summarySchema = new mongoose.Schema({
 const Course = mongoose.model('Course', courseSchema);
 const Student = mongoose.model('Student', studentSchema);
 const Summary = mongoose.model('Summary', summarySchema);
+
+// --- SEED DATABASE ---
+async function seedDatabase() {
+  try {
+    const themedCourseExists = await Course.findOne({ image: 'https://images.unsplash.com/photo-1519817650390-64a93db51149?auto=format&fit=crop&q=80&w=800' });
+    if (!themedCourseExists) {
+      console.log('🌱 Clearing old courses and seeding default courses...');
+      await Course.deleteMany({});
+      const defaultCourses = [
+        {
+          title: 'Principles of Islamic Jurisprudence (Usul al-Fiqh)',
+          category: 'Islamic Law',
+          price: 199,
+          description: 'Learn the fundamentals of Usul al-Fiqh, history of Islamic legal schools, and derivation of rulings.',
+          students: 12000,
+          instructor: 'Dr. Tariq Mahmood',
+          image: 'https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&q=80&w=800'
+        },
+        {
+          title: 'History of the Quran and Hadith Sciences',
+          category: 'Quran & Hadith',
+          price: 249,
+          description: 'Study the preservation, compilation, and classification of the Holy Quran and Hadith collections.',
+          students: 5000,
+          instructor: 'Zayd Rahman',
+          image: 'https://images.unsplash.com/photo-1609599006353-e629aaabfeae?auto=format&fit=crop&q=80&w=800'
+        },
+        {
+          title: 'Prophetic Biography (Seerah) and Character Development',
+          category: 'Islamic Studies',
+          price: 179,
+          description: 'Examine the life of Prophet Muhammad (PBUH) to build strong moral character and ethical leadership.',
+          students: 3000,
+          instructor: 'Sheikh Yasir Qadhi',
+          image: 'https://images.unsplash.com/photo-1519817650390-64a93db51149?auto=format&fit=crop&q=80&w=800'
+        }
+      ];
+      await Course.insertMany(defaultCourses);
+      console.log('✅ Courses seeded.');
+    }
+
+    const themedStudentExists = await Student.findOne({ name: 'Yusuf Al-Hasan' });
+    if (!themedStudentExists) {
+      console.log('🌱 Clearing old students and seeding default students...');
+      await Student.deleteMany({});
+      const defaultStudents = [
+        {
+          name: 'Yusuf Al-Hasan',
+          email: 'yusuf.alhasan@example.com',
+          enrolledCourses: ['Principles of Islamic Jurisprudence (Usul al-Fiqh)', 'History of the Quran and Hadith Sciences'],
+          status: 'Active'
+        },
+        {
+          name: 'Fatima Al-Zahra',
+          email: 'fatima.alzahra@example.com',
+          enrolledCourses: ['Prophetic Biography (Seerah) and Character Development'],
+          status: 'Active'
+        }
+      ];
+      await Student.insertMany(defaultStudents);
+      console.log('✅ Students seeded.');
+    }
+
+    const themedSummaryExists = await Summary.findOne({ courseTitle: 'Principles of Islamic Jurisprudence (Usul al-Fiqh)' });
+    if (!themedSummaryExists) {
+      console.log('🌱 Clearing old summaries and seeding default summaries...');
+      await Summary.deleteMany({});
+      const defaultSummaries = [
+        {
+          courseTitle: 'Principles of Islamic Jurisprudence (Usul al-Fiqh)',
+          title: 'Week 1 Recap: Introduction to Usul al-Fiqh & Primary Sources',
+          content: 'In this session we discussed the definition of Usul al-Fiqh, its history, and the primary sources of Islamic law, focusing on the Quran and Sunnah as core foundations for legal derivation.'
+        },
+        {
+          courseTitle: 'History of the Quran and Hadith Sciences',
+          title: 'Week 1 Recap: Compilation of the Quran & Classification of Hadith',
+          content: 'This week we analyzed the historical stages of the Quran\'s compilation and the rigorous methods used by early scholars to classify Hadith into Sahih, Hasan, and Da\'if.'
+        }
+      ];
+      await Summary.insertMany(defaultSummaries);
+      console.log('✅ Summaries seeded.');
+    }
+  } catch (err) {
+    console.error('❌ Error seeding database:', err);
+  }
+}
+
+// --- DATABASE CONNECTION ---
+async function connectDB() {
+  let connected = false;
+  const configuredUri = process.env.MONGODB_URI;
+
+  if (configuredUri) {
+    try {
+      console.log('Connecting to configured MongoDB...');
+      await mongoose.connect(configuredUri, { serverSelectionTimeoutMS: 5000 });
+      console.log('✅ MongoDB Connected to Configured Database');
+      connected = true;
+    } catch (err) {
+      console.error('⚠️ Failed to connect to configured MongoDB:', err.message);
+    }
+  }
+
+  if (!connected) {
+    try {
+      console.log('Initializing local In-Memory MongoDB Server...');
+      const { MongoMemoryServer } = require('mongodb-memory-server');
+      const mongoServer = await MongoMemoryServer.create();
+      const inMemoryUri = mongoServer.getUri();
+      console.log(`🚀 In-memory MongoDB running at: ${inMemoryUri}`);
+      
+      await mongoose.disconnect();
+      await mongoose.connect(inMemoryUri);
+      console.log('✅ Connected to In-Memory MongoDB');
+      connected = true;
+    } catch (err) {
+      console.error('❌ Failed to start and connect to In-Memory MongoDB:', err);
+    }
+  }
+
+  if (connected) {
+    await seedDatabase();
+  }
+}
+
+connectDB();
 
 // --- ROUTES ---
 

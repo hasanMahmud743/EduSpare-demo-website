@@ -225,10 +225,10 @@ const Classroom = () => {
                     {[1, 2].map(q => (
                       <div key={q} style={{ borderBottom: '1px solid #e2e8f0', paddingBottom: '1.5rem', marginBottom: '1.5rem' }}>
                         <div style={{ display: 'flex', gap: '1rem' }}>
-                          <div style={{ width: '40px', height: '40px', borderRadius: '50%', background: 'var(--primary-container)', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 'bold' }}>J</div>
+                          <div style={{ width: '40px', height: '40px', borderRadius: '50%', background: 'var(--primary-container)', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 'bold' }}>Y</div>
                           <div>
                              <h4 style={{ color: 'var(--primary)', fontWeight: '700', marginBottom: '0.25rem' }}>I am having trouble with the configuration setup</h4>
-                             <div style={{ fontSize: '0.85rem', color: '#94a3b8', marginBottom: '0.75rem' }}>John Doe • 2 days ago</div>
+                             <div style={{ fontSize: '0.85rem', color: '#94a3b8', marginBottom: '0.75rem' }}>Yusuf Al-Hasan • 2 days ago</div>
                              <p style={{ color: '#475569', fontSize: '0.95rem' }}>When I run the command mentioned at 04:15, I get an "unrecognized option" error. Can someone help?</p>
                           </div>
                         </div>

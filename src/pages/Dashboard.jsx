@@ -8,8 +8,8 @@ const Dashboard = () => {
   const { user } = useAuth();
   
   const activeCourses = [
-    { title: "Web Development Masterclass", progress: 65, instructor: "Dr. Sarah Jenkins", nextLesson: "Hooks & Functional Patterns" },
-    { title: "Advanced Data Architecture", progress: 20, instructor: "Marcus Thorne", nextLesson: "Normalization Strategies" }
+    { title: "Principles of Islamic Jurisprudence (Usul al-Fiqh)", progress: 65, instructor: "Dr. Tariq Mahmood", nextLesson: "Understanding Ijtihad & Shariah Rulings" },
+    { title: "History of the Quran and Hadith Sciences", progress: 20, instructor: "Zayd Rahman", nextLesson: "Hadith Authentication Methods" }
   ];
 
   const displayName = user?.displayName || user?.email?.split('@')[0] || "User";
@@ -80,9 +80,9 @@ const Dashboard = () => {
             <h2 style={{ marginBottom: '1.5rem' }}>Upcoming Schedule</h2>
             <div className="card">
               {[
-                { time: "Today, 4:00 PM", title: "Live Q&A: Web Architecture" },
-                { time: "Tomorrow, 2:00 PM", title: "Workshop: Data Modeling" },
-                { time: "Fri, 10:00 AM", title: "Review: Performance Audit" }
+                { time: "Today, 4:00 PM", title: "Live Q&A: Usul al-Fiqh & Legal Maxims" },
+                { time: "Tomorrow, 2:00 PM", title: "Workshop: Analytical Study of Quranic Sciences" },
+                { time: "Fri, 10:00 AM", title: "Review: Critical Hadith Studies" }
               ].map((event, i) => (
                 <div key={i} style={{ padding: '1rem 0', borderBottom: i < 2 ? '1px solid var(--border)' : 'none' }}>
                   <div style={{ fontSize: '0.75rem', fontWeight: '700', color: 'var(--secondary)', marginBottom: '0.25rem' }}>{event.time}</div>
