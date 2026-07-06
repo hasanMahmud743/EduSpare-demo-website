@@ -48,7 +48,7 @@ const testimonials = [
     quote: "EduSphere has provided an incredibly clear, authentic, and scholarly approach to learning Islamic sciences. The courses are dense, authoritative, and highly enriching.",
     author: "Dr. Tariq Mahmood",
     role: "Islamic Scholar & Researcher",
-    image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=150"
+    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=150"
   },
   {
     quote: "The Quran and Hadith path was truly transformative. I gained a deep scholarly appreciation of preservation history and classification methods within months.",
@@ -60,7 +60,7 @@ const testimonials = [
     quote: "The focus on distraction-free learning allowed me to study the Seerah and complete multiple certifications while managing my daily responsibilities.",
     author: "Omar Farooq",
     role: "Educator & Student",
-    image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=150"
+    image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=150"
   }
 ];
 
